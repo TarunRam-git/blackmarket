@@ -1,5 +1,5 @@
 'use client';
-
+import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 
@@ -29,7 +29,7 @@ export default function Navbar() {
           </Link>
         </div>
         <div>
-            Toggle
+            <Image src={'/image.png'} width={60} height={60} alt='lol' className='rounded-full'></Image>
         </div>
       </div>
     </nav>

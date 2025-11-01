@@ -36,7 +36,7 @@ export default function ProductDetailPage() {
   if (!product) return <div className="text-center py-12">Product not found</div>;
 
   return (
-    <div className="py-12 px-4 max-w-4xl mx-auto">
+    <div className="py-12 px-4 max-w-4xl mx-auto text-black">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="bg-gray-100 p-8 rounded-lg flex items-center justify-center">
           <Image
@@ -53,13 +53,13 @@ export default function ProductDetailPage() {
           
           <p className="text-gray-600 mb-6">{product.category}</p>
           
-          <p className="text-2xl font-bold text-blue-600 mb-4">₹{product.price}</p>
+          <p className="text-2xl font-bold text-gray-600 mb-4">₹{product.price}</p>
           
           <p className="text-gray-700 mb-6">{product.description}</p>
 
           {product.rating && (
             <div className="mb-6">
-              <p className="text-yellow-500">⭐ {product.rating.rate} ({product.rating.count} reviews)</p>
+              <p className="text-yellow-500">{product.rating.rate} ⭐ ({product.rating.count} reviews)</p>
             </div>
           )}
 
@@ -73,7 +73,7 @@ export default function ProductDetailPage() {
             />
             <button
               onClick={handleAddToCart}
-              className="bg-blue-600 text-white px-8 py-2 rounded-lg hover:bg-blue-700 transition"
+              className="bg-gray-500 text-white px-8 py-2 rounded-lg hover:bg-gray-400 transition"
             >
               Add to Cart
             </button>

@@ -25,7 +25,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Link href={`/products/${product.id}`}>
-      <div className=" rounded-lg p-4 hover:shadow-lg transition cursor-pointer h-full flex flex-col bg-gray-100">
+      <div className=" rounded-lg p-4 hover:shadow-lg transition cursor-pointer h-full flex flex-col max-w-xs min-w-xs bg-gray-100">
         <div className="bg-gray-100 p-4 rounded mb-4 flex items-center justify-center h-48 w-full overflow-hidden">
           <Image
             src={product.image}

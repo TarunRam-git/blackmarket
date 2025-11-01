@@ -12,9 +12,21 @@ export default function ProductsPage() {
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState<string[]>([]);
 const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000]);
   const [searchQuery, setSearchQuery] = useState('');
+  function handleCategoryChange(cat: string) {
+  if (cat === 'all') {
+    setSelectedCategory([]);
+  } else {
+    setSelectedCategory(prev =>
+      prev.includes(cat)
+        ? prev.filter(c => c !== cat)  // Remove if exists
+        : [...prev, cat]               // Add if not
+    );
+  }
+}
+
 
   useEffect(() => {
     async function fetchData() {
@@ -31,8 +43,8 @@ const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000]);
   useEffect(() => {
     let filtered = allProducts;
 
-    if (selectedCategory !== 'all') {
-      filtered = filtered.filter(p => p.category === selectedCategory);
+    if (selectedCategory.length > 0) {
+      filtered = filtered.filter(p => selectedCategory.includes(p.category));
     }
 
     filtered = filterByPrice(filtered, priceRange[0], priceRange[1]);
@@ -43,7 +55,7 @@ const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000]);
   }, [selectedCategory, priceRange, searchQuery, allProducts]);
 
   return (
-    <div className="py-8 px-4 max-w-7xl mx-auto">
+    <div className="py-8 px-4 max-w-7xl mx-auto text-black">
       <h1 className="text-4xl font-bold mb-8">All Products</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -53,7 +65,7 @@ const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000]);
             categories={categories}
             selectedCategory={selectedCategory}
             priceRange={priceRange}
-            onCategoryChange={setSelectedCategory}
+            onCategoryChange={handleCategoryChange}
             onPriceChange={setPriceRange}
           />
         </div>

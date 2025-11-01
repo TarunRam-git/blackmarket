@@ -8,7 +8,7 @@ export default function CartPage() {
   const { cart, removeFromCart, updateQuantity, getTotalPrice } = useCart();
 
   return (
-    <div className="py-12 px-4 max-w-4xl mx-auto">
+    <div className="py-12 px-4 max-w-4xl mx-auto text-black">
       <h1 className="text-3xl font-bold mb-8">Shopping Cart</h1>
 
       {cart.length === 0 ? (
@@ -57,10 +57,10 @@ export default function CartPage() {
 
           <div className="bg-gray-100 p-6 rounded-lg h-fit">
             <h2 className="text-xl font-bold mb-4">Order Summary</h2>
-            <div className="text-2xl font-bold text-blue-600 mb-4">
+            <div className="text-2xl font-bold text-gray-500 mb-4">
               Total: ₹{getTotalPrice().toFixed(2)}
             </div>
-            <button className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+            <button className="w-full bg-gray-500 text-white py-2 rounded-lg hover:bg-gray-400 transition">
               Checkout
             </button>
           </div>
