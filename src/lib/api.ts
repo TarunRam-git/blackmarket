@@ -2,7 +2,6 @@ import { Product } from './types';
 
 const BASE_URL = 'https://fakestoreapi.com';
 
-// Get all products
 export async function getProducts(): Promise<Product[]> {
   try {
     const response = await fetch(`${BASE_URL}/products`);
@@ -14,7 +13,6 @@ export async function getProducts(): Promise<Product[]> {
   }
 }
 
-// Get single product by ID
 export async function getProductById(id: number): Promise<Product | null> {
   try {
     const response = await fetch(`${BASE_URL}/products/${id}`);
@@ -26,7 +24,6 @@ export async function getProductById(id: number): Promise<Product | null> {
   }
 }
 
-// Get all categories
 export async function getCategories(): Promise<string[]> {
   try {
     const response = await fetch(`${BASE_URL}/products/categories`);
@@ -38,7 +35,6 @@ export async function getCategories(): Promise<string[]> {
   }
 }
 
-// Get products by category
 export async function getProductsByCategory(category: string): Promise<Product[]> {
   try {
     const response = await fetch(`${BASE_URL}/products/category/${category}`);
@@ -50,7 +46,6 @@ export async function getProductsByCategory(category: string): Promise<Product[]
   }
 }
 
-// Search products (client-side filtering)
 export function searchProducts(products: Product[], query: string): Product[] {
   return products.filter(product =>
     product.title.toLowerCase().includes(query.toLowerCase()) ||
@@ -58,7 +53,6 @@ export function searchProducts(products: Product[], query: string): Product[] {
   );
 }
 
-// Filter by price range
 export function filterByPrice(
   products: Product[],
   minPrice: number,

@@ -18,7 +18,6 @@ export default function Home() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
 
-  // Fetch products when loaded
   useEffect(() => {
     async function fetchProducts() {
       try {
@@ -33,7 +32,6 @@ export default function Home() {
     fetchProducts();
   }, []);
 
-  // GSAP horizontal scroll on row, runs after products load
   useGSAP(
     () => {
       const section = sectionRef.current;
@@ -52,7 +50,7 @@ export default function Home() {
           scrub: 1,
           start: 'top top',
           end: `+=${scrollLength} `,
-          markers: false, // remove debug markers in production
+          markers: false, 
         },
       });
     },
@@ -63,7 +61,6 @@ export default function Home() {
     <main
       ref={sectionRef}
       className="overflow-x-hidden bg-white min-h-screen flex flex-col"
-      // For best results also add bg-white to <body> in global.css
     >
       <HeroSection />
 
@@ -75,7 +72,7 @@ export default function Home() {
           <div
             ref={rowRef}
             className="flex gap-6 w-max items-center h-[400px] bg-white"
-            style={{ minWidth: "100%" }} // Prevent artifacts, makes sure row covers parent
+            style={{ minWidth: "100%" }} 
           >
             {products.map(product => (
               <ProductCard key={product.id} product={product} />
@@ -91,9 +88,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-
-      {/* Spacer for pin duration */}
-
     </main>
   );
 }

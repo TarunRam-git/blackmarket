@@ -21,8 +21,8 @@ const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000]);
   } else {
     setSelectedCategory(prev =>
       prev.includes(cat)
-        ? prev.filter(c => c !== cat)  // Remove if exists
-        : [...prev, cat]               // Add if not
+        ? prev.filter(c => c !== cat)  
+        : [...prev, cat]               
     );
   }
 }
@@ -59,7 +59,6 @@ const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000]);
       <h1 className="text-4xl font-bold mb-8">All Products</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        {/* Filters Sidebar */}
         <div className="lg:col-span-1">
           <ProductFilter
             categories={categories}
